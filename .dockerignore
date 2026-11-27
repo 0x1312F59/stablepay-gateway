@@ -1,0 +1,8 @@
+contracts/out
+contracts/cache
+contracts/broadcast
+gateway/node_modules
+gateway/vendor
+gateway/public/build
+deployments
+.git

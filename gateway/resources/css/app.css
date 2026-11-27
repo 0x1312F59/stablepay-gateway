@@ -1,0 +1,760 @@
+/* StablePay: the visual language of security printing. Banknote paper and ink, a guilloché
+   rosette on the payment slip that becomes the "paid" seal. One familiar typeface, Inter,
+   so the page reads at a glance for customers anywhere. */
+
+:root {
+    --paper: #ecf2ee;
+    --slip: #fbfcfa;
+    --ink: #13302a;
+    --ink-soft: #4a6159;
+    --green: #1d6a50;
+    --guilloche: #9cc3b2;
+    --rule: #c9d9d0;
+    --amber: #a86a12;
+    --red: #b42318;
+    --sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 15px/1.55 var(--sans);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    /* Fine diagonal ruling, like the background print of a cheque. */
+    background-image: repeating-linear-gradient(135deg, transparent 0 7px, rgb(156 195 178 / 0.16) 7px 8px);
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+h2 {
+    font-size: 17px;
+}
+
+h3 {
+    margin-top: 28px;
+    font-size: 14px;
+}
+
+p {
+    margin: 0;
+}
+
+a {
+    color: var(--green);
+}
+
+code,
+pre,
+.address,
+.serial {
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    font-size: 0.88em;
+}
+
+.address {
+    overflow-wrap: anywhere;
+}
+
+.serial {
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
+}
+
+:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+}
+
+/* ----- Buttons and fields ----- */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--ink);
+    border-radius: 6px;
+    background: var(--slip);
+    color: var(--ink);
+    font: 600 14px var(--sans);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button-primary {
+    border-color: var(--green);
+    background: var(--green);
+    color: var(--slip);
+}
+
+.button-primary:hover:not(:disabled) {
+    background: #165841;
+}
+
+.button-quiet {
+    border-color: var(--rule);
+    background: transparent;
+}
+
+.button-quiet:hover:not(:disabled) {
+    border-color: var(--ink);
+}
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: progress;
+}
+
+.field {
+    display: grid;
+    gap: 4px;
+}
+
+.field-label {
+    color: var(--ink-soft);
+    font-size: 13px;
+}
+
+input {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 0 10px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--slip);
+    color: var(--ink);
+    font: inherit;
+}
+
+input:focus {
+    border-color: var(--green);
+    outline: none;
+}
+
+.field-error {
+    margin-top: 8px;
+    color: var(--red);
+    font-size: 14px;
+}
+
+.empty {
+    color: var(--ink-soft);
+}
+
+/* ----- Status marks ----- */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: currentColor;
+}
+
+.status-pending,
+.status-partially_paid {
+    color: var(--amber);
+}
+
+.status-paid,
+.status-overpaid {
+    color: var(--green);
+}
+
+.status-expired,
+.status-cancelled {
+    color: var(--ink-soft);
+}
+
+/* ----- Payment slip (hosted checkout) ----- */
+
+.checkout {
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    padding: 48px 16px;
+}
+
+.slip {
+    position: relative;
+    width: min(100%, 480px);
+    padding: 28px 28px 24px;
+    background: var(--slip);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    box-shadow: 0 18px 40px -28px rgb(19 48 42 / 0.55);
+}
+
+/* Perforation along the top edge, as on a tear-off payment slip. */
+.slip::before {
+    content: '';
+    position: absolute;
+    inset: -1px 16px auto;
+    height: 1px;
+    background: repeating-linear-gradient(90deg, var(--paper) 0 6px, transparent 6px 12px);
+}
+
+.slip-payee {
+    font: 650 24px/1.2 var(--sans);
+    letter-spacing: -0.015em;
+}
+
+.slip-for {
+    margin-top: 4px;
+    color: var(--ink-soft);
+}
+
+.slip-amount {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 200px;
+    margin: 12px 0 4px;
+}
+
+.slip-rosette {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+}
+
+.rosette path {
+    fill: none;
+    stroke: var(--guilloche);
+    stroke-width: 0.45;
+    opacity: 0.75;
+}
+
+.rosette.sealed path {
+    stroke: var(--green);
+    opacity: 0.55;
+}
+
+.rosette-seal circle {
+    fill: var(--green);
+}
+
+.rosette-seal text {
+    fill: var(--slip);
+    font: 700 18px var(--sans);
+    text-anchor: middle;
+}
+
+.amount {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 2px 12px;
+    background: var(--slip);
+}
+
+.slip-settled .amount {
+    display: none;
+}
+
+.amount-figure {
+    font: 700 46px/1 var(--sans);
+    letter-spacing: -0.03em;
+}
+
+.amount-currency {
+    color: var(--ink-soft);
+    font-weight: 600;
+}
+
+.slip-headline {
+    text-align: center;
+    max-width: 38ch;
+    margin: 0 auto 20px;
+}
+
+.slip-pay {
+    display: grid;
+    grid-template-columns: 132px 1fr;
+    gap: 18px;
+    align-items: start;
+    padding: 18px 0;
+    border-top: 1px solid var(--rule);
+}
+
+.slip-qr {
+    width: 132px;
+    height: 132px;
+    image-rendering: pixelated;
+}
+
+.slip-address {
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+}
+
+.slip-actions {
+    display: grid;
+    gap: 8px;
+    padding-top: 4px;
+}
+
+.slip-notice {
+    margin-top: 12px;
+    color: var(--ink-soft);
+    font-size: 14px;
+}
+
+.slip-terms {
+    display: grid;
+    gap: 10px;
+    margin: 22px 0 0;
+    padding-top: 18px;
+    border-top: 1px dashed var(--rule);
+    font-size: 14px;
+}
+
+.slip-terms div {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 12px;
+}
+
+.slip-terms dt {
+    color: var(--ink-soft);
+}
+
+.slip-terms dd {
+    margin: 0;
+}
+
+.tx {
+    display: block;
+}
+
+.checkout-foot,
+.checkout-error {
+    max-width: 480px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ----- Merchant frame ----- */
+
+.frame {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 20px 24px 80px;
+}
+
+.topbar {
+    display: flex;
+    align-items: baseline;
+    gap: 28px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+}
+
+.wordmark {
+    color: var(--ink);
+    font: 750 22px var(--sans);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+}
+
+.topnav {
+    display: flex;
+    gap: 20px;
+}
+
+.topnav a {
+    color: var(--ink-soft);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.topnav a.active {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+
+.topbar-merchant {
+    margin-left: auto;
+    color: var(--ink-soft);
+}
+
+.sign-in {
+    display: grid;
+    gap: 16px;
+    max-width: 420px;
+    margin: 64px auto;
+}
+
+/* ----- Dashboard ----- */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
+    gap: 36px;
+    align-items: start;
+    margin-top: 28px;
+}
+
+.new-invoice {
+    padding: 20px;
+    background: var(--slip);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+}
+
+.new-invoice-fields {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 12px;
+    align-items: end;
+    margin-top: 14px;
+}
+
+.field-wide {
+    grid-column: 1 / -1;
+}
+
+.new-invoice .button {
+    grid-column: 1 / -1;
+    justify-self: start;
+}
+
+.ledger-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 32px 0 10px;
+}
+
+.filters {
+    display: flex;
+    gap: 4px;
+}
+
+.filters button {
+    padding: 4px 10px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--ink-soft);
+    font: 600 13px var(--sans);
+    cursor: pointer;
+}
+
+.filters button.active {
+    background: var(--ink);
+    color: var(--slip);
+}
+
+.ledger-rows {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ledger-rows th,
+.ledger-rows td {
+    padding: 11px 8px;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+}
+
+.ledger-rows thead th {
+    color: var(--ink-soft);
+    font-size: 13px;
+    font-weight: 500;
+    border-bottom-color: var(--ink);
+}
+
+.ledger-rows tbody tr {
+    cursor: pointer;
+}
+
+.ledger-rows tbody tr:hover,
+.ledger-rows tbody tr.selected {
+    background: rgb(156 195 178 / 0.22);
+}
+
+.ledger-rows tbody th a {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ledger-sub {
+    display: block;
+    color: var(--ink-soft);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.num {
+    text-align: right !important;
+}
+
+.inspector {
+    position: sticky;
+    top: 16px;
+    padding: 22px;
+    background: var(--slip);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+}
+
+.inspector-head h2 {
+    margin: 4px 0 6px;
+    font: 700 24px/1.2 var(--sans);
+    letter-spacing: -0.02em;
+}
+
+.figures {
+    display: grid;
+    gap: 8px;
+    margin: 18px 0;
+}
+
+.figures div {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 10px;
+}
+
+.figures dt {
+    color: var(--ink-soft);
+}
+
+.figures dd {
+    margin: 0;
+}
+
+.inspector-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.timeline {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.timeline li {
+    position: relative;
+    display: grid;
+    padding: 0 0 12px 20px;
+}
+
+.timeline li::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+}
+
+.timeline li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 16px;
+    bottom: 0;
+    width: 1px;
+    background: var(--rule);
+}
+
+.timeline-at {
+    color: var(--ink-soft);
+    font-size: 13px;
+}
+
+.deliveries {
+    display: grid;
+    gap: 6px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+}
+
+.deliveries li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.delivery-type {
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    font-size: 13px;
+}
+
+.delivery-ok {
+    color: var(--green);
+}
+
+.delivery-retry {
+    color: var(--amber);
+}
+
+.delivery-bad {
+    color: var(--red);
+}
+
+.delivery-wait {
+    color: var(--ink-soft);
+}
+
+.store {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--rule);
+}
+
+.store h3 {
+    margin-top: 0;
+}
+
+.store-note {
+    margin-top: 4px;
+    color: var(--ink-soft);
+    font-size: 13px;
+}
+
+/* ----- Settings ----- */
+
+.settings {
+    display: grid;
+    gap: 28px;
+    max-width: 760px;
+    margin-top: 28px;
+}
+
+.settings-block {
+    display: grid;
+    gap: 12px;
+}
+
+.settings-form {
+    display: flex;
+    gap: 10px;
+    align-items: end;
+}
+
+.settings-form .field {
+    flex: 1;
+}
+
+.settings-ok {
+    color: var(--green);
+}
+
+.secret {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+    margin-top: 8px;
+}
+
+.secret-value {
+    display: grid;
+    gap: 4px;
+}
+
+.secret-value span {
+    color: var(--amber);
+    font-size: 13px;
+}
+
+pre {
+    margin: 0;
+    padding: 14px 16px;
+    overflow-x: auto;
+    background: var(--ink);
+    color: #dbe9e2;
+    border-radius: 4px;
+    line-height: 1.5;
+}
+
+/* ----- Small screens ----- */
+
+@media (max-width: 900px) {
+    .dashboard {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .inspector {
+        position: static;
+    }
+}
+
+@media (max-width: 520px) {
+    .slip {
+        padding: 22px 18px;
+    }
+
+    .slip-pay {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    .slip-address {
+        justify-items: center;
+        text-align: center;
+    }
+
+    .slip-terms div {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .new-invoice-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+        gap: 12px 20px;
+    }
+}
